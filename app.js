@@ -204,11 +204,13 @@
   function setShot(s) {
     const t = SHOT.time * s;
     const y = yieldAt(t);
-    const flow = s > 0 && s < 1 ? (yieldAt(t + .25) - yieldAt(t - .25)) / .5 : (s >= 1 ? SHOT.out / (SHOT.time - SHOT.preinf) : 0);
     rTime.textContent = t.toFixed(1);
-    rYield.textContent = y.toFixed(1);
-    rRatio.textContent = (y / SHOT.dose).toFixed(1);
-    rFlow.textContent = flow.toFixed(1);
+    // Crema has no scale: yield, ratio and flow exist only once the shot is
+    // stopped and the yield is typed in, so nothing is shown while it runs.
+    const done = s >= 1;
+    rYield.textContent = done ? SHOT.out.toFixed(1) + ' g' : '–';
+    rRatio.textContent = done ? '1:' + (SHOT.out / SHOT.dose).toFixed(1) : '–';
+    rFlow.textContent = done ? (SHOT.out / SHOT.time).toFixed(1) + ' g/s' : '–';
     cupState.fill = y / SHOT.out;
     cupState.pour = s > 0 && s < 1 ? clamp(Math.min((t - SHOT.preinf) / 1.5, (SHOT.time - t) / .8)) : 0;
   }
@@ -222,7 +224,7 @@
       ramp(p, .78, .82),
     ];
     beats.forEach((b, i) => show(b, a[i]));
-    setShot(ramp(p, .15, .52));
+    setShot(ramp(p, .15, .46));
     show(readout, 1 - ramp(p, .54, .58), -10);
     show(taste, ramp(p, .57, .61));
     marker.style.setProperty('--m', (50 - 28 * easeInOut(ramp(p, .61, .72))).toFixed(1) + '%');
