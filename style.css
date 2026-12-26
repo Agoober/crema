@@ -82,6 +82,8 @@ p,dd,li{text-wrap:pretty}
 .pull .beat .lede{max-width:30ch}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:1.75rem}
 .cta-note{font-size:var(--t-small)!important;color:var(--foam-3)!important}
+.cta-note span{display:block}
+.cta-note .soon{color:var(--foam);font-weight:600}
 
 .pull-visual{position:relative;display:grid;justify-items:center;gap:18px}
 .cup-wrap{position:relative;width:min(88vw,560px);aspect-ratio:1}
@@ -161,8 +163,11 @@ html:not(.has-cup) .cup-live>canvas,html:not(.has-cup) .draw-cup>canvas{display:
   .motion .pull h2{font-size:clamp(1.6rem,7vw,2.1rem)}
   .motion .pull .beat p{font-size:1rem}
   .motion .pull-text{min-height:14.5rem}
-  .motion .cta-note,.motion .scroll-cue{display:none}
-  .motion .cta-row{margin-top:1rem}
+  .motion .cta-note .free,.motion .scroll-cue{display:none}
+  .motion .cta-row{margin-top:1rem;row-gap:8px}
+  .motion .pull h1{margin-bottom:.9rem}
+  .motion .pull .beat .lede{max-width:none;font-size:clamp(.84rem,3.84vw,.94rem);line-height:1.45}
+  .motion .pull .btn-app{padding-block:12px}
   .motion .figures{grid-template-columns:repeat(2,auto);gap:2px 14px}
   .motion .figures dd{font-size:1rem}
   .motion .clock{font-size:3.25rem}
