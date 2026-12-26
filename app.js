@@ -7,6 +7,8 @@
   const motion = root.classList.contains('motion');
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  let ticking = false;
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ramp = (p, a, b) => clamp((p - a) / (b - a));
@@ -20,216 +22,73 @@
     el.style.visibility = a < .01 ? 'hidden' : 'visible';
   };
 
-  /* ---------------- The shot model ----------------
-     18 g in, 34 g out in 22.4 s: a fast, sour shot at grind 16. */
-  const SHOT = { dose: 18, out: 34, time: 22.4, preinf: 4.2 };
-  const yieldAt = (t) => {
-    if (t <= SHOT.preinf) return 0;
-    const x = (t - SHOT.preinf) / (SHOT.time - SHOT.preinf);
-    return SHOT.out * Math.pow(clamp(x), 1.18);
-  };
-
-  /* ---------------- Cup (canvas) ---------------- */
-  const canvas = $('#cup');
-  const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, DPR = 1;
-  const cupState = { fill: 0, pour: 0 };
-
-  const rand = mulberry(7);
-  const flecks = Array.from({ length: 300 }, () => ({
-    r: Math.sqrt(rand()) * .96,
-    a: rand() * Math.PI * 2,
-    len: .04 + rand() * .12,
-    w: .6 + rand() * 1.6,
-    light: rand() < .32,
-    alpha: .25 + rand() * .55,
-  }));
-
-  function sizeCanvas() {
-    const box = canvas.getBoundingClientRect();
-    DPR = Math.min(2, window.devicePixelRatio || 1);
-    W = Math.max(1, Math.round(box.width));
-    H = Math.max(1, Math.round(box.height));
-    canvas.width = W * DPR;
-    canvas.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  /* ---------------- The cup ----------------
+     Drawn by the app's own rules (cup.js), only when something about it
+     changes: a page at rest costs nothing. */
+  const SHOT = { dose: 18, out: 34, time: 22.4, target: 30 };   // a fast, sour shot at grind 16
+  const cups = [];
+  function makeCup(canvas, first) {
+    try {
+      const cup = new window.CremaCup(canvas);
+      const c = { shot: { ...first }, set(change) { Object.assign(c.shot, change); c.dirty = true; request(); }, paint() { if (c.dirty) { c.dirty = false; cup.draw(c.shot); } }, dirty: true };
+      cups.push(c); return c;
+    } catch (e) { return null; }            // no WebGL 2: the still picture stays
   }
-
-  function drawCup(time) {
-    const { fill, pour } = cupState;
-    ctx.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H / 2;
-    const R = Math.min(W, H) / 2 * .94;
-
-    // saucer
-    ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,.55)';
-    ctx.shadowBlur = R * .12;
-    ctx.shadowOffsetY = R * .05;
-    let g = ctx.createRadialGradient(cx - R * .25, cy - R * .3, R * .1, cx, cy, R);
-    g.addColorStop(0, '#F7EDDD');
-    g.addColorStop(.75, '#E7D7BF');
-    g.addColorStop(1, '#CDB898');
-    circle(cx, cy, R); ctx.fillStyle = g; ctx.fill();
-    ctx.restore();
-    circle(cx, cy, R * .74); ctx.strokeStyle = 'rgba(120,90,60,.16)'; ctx.lineWidth = R * .012; ctx.stroke();
-    circle(cx, cy, R * .985); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = R * .01; ctx.stroke();
-
-    // handle, toward the lower right
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(Math.PI * .2);
-    ctx.shadowColor = 'rgba(60,40,25,.35)';
-    ctx.shadowBlur = R * .05;
-    ctx.shadowOffsetY = R * .02;
-    roundRect(R * .5, -R * .085, R * .36, R * .17, R * .085);
-    g = ctx.createLinearGradient(0, -R * .085, 0, R * .085);
-    g.addColorStop(0, '#FBF3E6'); g.addColorStop(1, '#DCCAAE');
-    ctx.fillStyle = g; ctx.fill();
-    ctx.restore();
-
-    // cup body
-    const rim = R * .6;
-    ctx.save();
-    ctx.shadowColor = 'rgba(60,40,25,.45)';
-    ctx.shadowBlur = R * .09;
-    ctx.shadowOffsetY = R * .035;
-    circle(cx, cy, rim);
-    g = ctx.createRadialGradient(cx - rim * .4, cy - rim * .4, rim * .1, cx, cy, rim);
-    g.addColorStop(0, '#FFF8EC'); g.addColorStop(1, '#E3D3BA');
-    ctx.fillStyle = g; ctx.fill();
-    ctx.restore();
-
-    // bowl
-    const bowl = rim * .86;
-    g = ctx.createRadialGradient(cx + bowl * .2, cy + bowl * .25, bowl * .1, cx, cy, bowl);
-    g.addColorStop(0, '#CDB797'); g.addColorStop(.8, '#E6D6BE'); g.addColorStop(1, '#D7C3A4');
-    circle(cx, cy, bowl); ctx.fillStyle = g; ctx.fill();
-
-    // liquid
-    if (fill > .002) {
-      const L = bowl * (.22 + .76 * Math.sqrt(fill));
-      const crema = Math.pow(fill, .6);
-      // dark base
-      circle(cx, cy, L); ctx.fillStyle = '#2E170A'; ctx.fill();
-      ctx.save();
-      circle(cx, cy, L); ctx.clip();
-      // crema layer
-      const hx = cx + L * .08, hy = cy - L * .06;
-      g = ctx.createRadialGradient(hx, hy, 0, cx, cy, L);
-      g.addColorStop(0, `rgba(236,196,140,${.95 * crema})`);
-      g.addColorStop(.45, `rgba(196,128,62,${.92 * crema})`);
-      g.addColorStop(.85, `rgba(130,68,26,${.9 * crema})`);
-      g.addColorStop(1, `rgba(78,36,12,${.95 * crema})`);
-      ctx.fillStyle = g; ctx.fillRect(cx - L, cy - L, L * 2, L * 2);
-
-      // tiger flecks, turning slower toward the rim
-      ctx.lineCap = 'round';
-      for (const f of flecks) {
-        const rr = f.r * L;
-        const spin = time * .00012 * (1.25 - f.r) + fill * 1.4 * (1 - f.r);
-        const a0 = f.a + spin;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rr, a0, a0 + f.len);
-        ctx.strokeStyle = f.light
-          ? `rgba(250,226,180,${f.alpha * crema * .7})`
-          : `rgba(70,30,8,${f.alpha * crema * .8})`;
-        ctx.lineWidth = f.w * (L / 160);
-        ctx.stroke();
-      }
-
-      // swirl
-      for (let k = 0; k < 3; k++) {
-        ctx.beginPath();
-        const base = time * .00018 + k * 2.1 + fill * 2;
-        for (let i = 0; i <= 60; i++) {
-          const s = i / 60;
-          const r = L * (.12 + .78 * s);
-          const a = base + s * 4.2;
-          const x = hx + Math.cos(a) * r, y = hy + Math.sin(a) * r;
-          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-        }
-        ctx.strokeStyle = `rgba(252,232,196,${.16 * crema})`;
-        ctx.lineWidth = L * .03;
-        ctx.stroke();
-      }
-
-      // where the stream lands
-      if (pour > 0) {
-        for (let k = 0; k < 3; k++) {
-          const ph = ((time * .0009) + k / 3) % 1;
-          circle(hx, hy, L * (.05 + ph * .5));
-          ctx.strokeStyle = `rgba(255,238,205,${(1 - ph) * .35 * pour})`;
-          ctx.lineWidth = L * .015;
-          ctx.stroke();
-        }
-        g = ctx.createRadialGradient(hx, hy, 0, hx, hy, L * .14);
-        g.addColorStop(0, `rgba(255,236,200,${.7 * pour})`);
-        g.addColorStop(1, 'rgba(255,236,200,0)');
-        ctx.fillStyle = g; ctx.fillRect(hx - L * .2, hy - L * .2, L * .4, L * .4);
-      }
-
-      // the bowl's shadow over the edge of the coffee
-      g = ctx.createRadialGradient(cx - L * .1, cy - L * .12, L * .55, cx, cy, L * 1.02);
-      g.addColorStop(0, 'rgba(20,8,2,0)');
-      g.addColorStop(1, 'rgba(20,8,2,.55)');
-      ctx.fillStyle = g; ctx.fillRect(cx - L, cy - L, L * 2, L * 2);
-      ctx.restore();
-      circle(cx, cy, L); ctx.strokeStyle = 'rgba(255,240,215,.25)'; ctx.lineWidth = 1.2; ctx.stroke();
-    }
-
-    // rim highlight
-    ctx.beginPath();
-    ctx.arc(cx, cy, rim * .93, Math.PI * 1.05, Math.PI * 1.6);
-    ctx.strokeStyle = 'rgba(255,255,255,.75)';
-    ctx.lineWidth = rim * .025; ctx.lineCap = 'round';
-    ctx.stroke();
-  }
-
-  function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
-  function roundRect(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-  }
-  function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const live = makeCup($('#cup'), { roast: .25, seed: [.31, .72, .18, .44], balance: -1, body: -1, rating: 6 });
+  if (live) root.classList.add('has-cup');
 
   /* ---------------- Scene: the pull ---------------- */
   const pull = $('.pull');
   const beats = $$('.beat', pull);
-  const readout = $('.readout', pull), taste = $('.taste', pull), coach = $('.coach-card', pull);
-  const marker = $('.marker', pull);
+  const readout = $('.readout', pull), coach = $('.coach-card', pull);
+  const marker = $('.marker', pull), score = $('#r-score'), wrap = $('.cup-wrap', pull);
   const rTime = $('#r-time'), rYield = $('#r-yield'), rRatio = $('#r-ratio'), rFlow = $('#r-flow');
-
-  function setShot(s) {
-    const t = SHOT.time * s;
-    const y = yieldAt(t);
-    rTime.textContent = t.toFixed(1);
-    // Crema has no scale: yield, ratio and flow exist only once the shot is
-    // stopped and the yield is typed in, so nothing is shown while it runs.
-    const done = s >= 1;
-    rYield.textContent = done ? SHOT.out.toFixed(1) + ' g' : '–';
-    rRatio.textContent = done ? '1:' + (SHOT.out / SHOT.dose).toFixed(1) : '–';
-    rFlow.textContent = done ? (SHOT.out / SHOT.time).toFixed(1) + ' g/s' : '–';
-    cupState.fill = y / SHOT.out;
-    cupState.pour = s > 0 && s < 1 ? clamp(Math.min((t - SHOT.preinf) / 1.5, (SHOT.time - t) / .8)) : 0;
-  }
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
 
   function pullScene(p) {
     pull.classList.toggle('moved', p > .015);
     const a = [
-      1 - ramp(p, .09, .14),
+      1 - ramp(p, .03, .075),
       window_(p, .18, .5),
       window_(p, .58, .74),
       ramp(p, .78, .82),
     ];
     beats.forEach((b, i) => show(b, a[i]));
-    setShot(ramp(p, .15, .46));
-    show(readout, 1 - ramp(p, .54, .58), -10);
-    show(taste, ramp(p, .57, .61));
-    marker.style.setProperty('--m', (50 - 28 * easeInOut(ramp(p, .61, .72))).toFixed(1) + '%');
+
+    // From the whole shelf into one cup.
+    const near = easeInOut(ramp(p, .04, .16));
+    wrap.style.setProperty('--z', (.3 + .7 * near).toFixed(4));
+    wrap.style.setProperty('--shelf', (1 - ramp(p, .08, .145)).toFixed(3));
+
+    // The clock. The cup runs back to empty first, then fills with it.
+    const s = ramp(p, .17, .46), t = SHOT.time * s, done = s >= 1;
+    put(rTime, t.toFixed(1));
+    // Crema has no scale: yield, ratio and flow exist only once the shot is
+    // stopped and the yield is typed in, so nothing is shown while it runs.
+    put(rYield, done ? SHOT.out.toFixed(1) + ' g' : '–');
+    put(rRatio, done ? '1:' + (SHOT.out / SHOT.dose).toFixed(1) : '–');
+    put(rFlow, done ? (SHOT.out / SHOT.time).toFixed(1) + ' g/s' : '–');
+    show(readout, window_(p, .19, .54), -10);
+    wrap.style.setProperty('--ring', window_(p, .165, .53).toFixed(3));
+    wrap.style.setProperty('--done', (t / SHOT.target).toFixed(4));
+
+    // The taste, one thumb across the pad.
+    const k = easeInOut(ramp(p, .6, .7)), r = Math.round(ramp(p, .66, .73) * 6);
+    show($('.taste', pull), ramp(p, .57, .61));
+    marker.style.setProperty('--mx', (50 - 20 * k).toFixed(1) + '%');
+    marker.style.setProperty('--my', (50 + 14 * k).toFixed(1) + '%');
+    put(score, r ? String(r) : '–');
     show(coach, ramp(p, .77, .83), 24);
     pull.classList.toggle('coach-on', p > .83);
+
+    if (!live) return;
+    const back = 1 - ramp(p, .08, .16), filling = p >= .16;
+    let ripple = 0;
+    if (filling && !done) for (const m of [.25, .5, .75]) { const since = (t - m * SHOT.time) / 1.6; if (since > 0 && since < 1) ripple = since; }
+    const rated = ramp(p, .66, .73);
+    live.set(filling
+      ? { bloom: s, time: (s - 1) * SHOT.time, ripple, balance: -1 * k, body: -.6 * k, rating: rated ? 8 - 2 * rated : null, rim: rated }
+      : { bloom: back, time: 0, ripple: 0, balance: 0, body: .8, rating: 9, rim: back });
   }
 
   /* ---------------- Scene: the path ---------------- */
@@ -265,6 +124,61 @@
     chip.style.transform = `translateZ(40px) rotate(${(Math.sin(k * Math.PI) * -4).toFixed(2)}deg) scale(${1 + Math.sin(k * Math.PI) * .06})`;
   }
 
+  /* ---------------- Draw one yourself ---------------- */
+  const draw = $('.draw');
+  const mine = live && makeCup($('#draw-cup'), { roast: .25, seed: [.42, .13, .77, .61], balance: 0, body: 1, rating: 9 });
+  if (mine) {
+    $('.draw-tools', draw).hidden = false;
+    $('.draw-intro span', draw).hidden = false; $('#draw-h').textContent = 'Draw one yourself.';     // without WebGL it stays a picture
+    const pad = $('#pad'), dot = $('.marker', pad), x = $('#t-balance'), y = $('#t-body');
+    const out = $('#rating-out'), milk = $('#t-milk');
+    const runs = {};
+    // One value at a time glides to where it was put; without motion it jumps.
+    const glide = (key, to, ms, curve = ease) => {
+      const from = mine.shot[key] ?? 0, id = runs[key] = {};
+      if (!motion || !ms) { mine.set({ [key]: to }); return; }
+      const t0 = performance.now();
+      const step = (now) => {
+        if (runs[key] !== id) return;
+        const k = clamp((now - t0) / ms); mine.set({ [key]: from + (to - from) * curve(k) });
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const place = () => {
+      dot.style.setProperty('--mx', (8 + 84 * (+x.value + 2) / 4) + '%');
+      dot.style.setProperty('--my', (90 - 80 * (+y.value + 2) / 4) + '%');
+      x.setAttribute('aria-valuetext', word(+x.value, 'sour', 'balanced', 'bitter'));
+      y.setAttribute('aria-valuetext', word(+y.value, 'thin', 'medium', 'heavy'));
+      runs.balance = runs.body = null; mine.set({ balance: +x.value, body: +y.value });
+    };
+    const word = (v, low, mid, high) => (Math.abs(v) < .4 ? mid : (Math.abs(v) < 1.3 ? 'a little ' : 'very ') + (v < 0 ? low : high));
+    const follow = (e) => {
+      const b = pad.getBoundingClientRect();
+      x.value = clamp((e.clientX - b.left) / b.width - .08, 0, .84) / .84 * 4 - 2;
+      y.value = 2 - clamp((e.clientY - b.top) / b.height - .1, 0, .8) / .8 * 4;
+      place();
+    };
+    pad.addEventListener('pointerdown', (e) => { pad.setPointerCapture(e.pointerId); follow(e); });
+    pad.addEventListener('pointermove', (e) => { if (pad.hasPointerCapture(e.pointerId)) follow(e); });
+    x.addEventListener('input', place); y.addEventListener('input', place);
+    $('.bars', draw).addEventListener('change', (e) => { put(out, e.target.value + '/10'); glide('rating', +e.target.value, 350); });
+    milk.addEventListener('click', () => {
+      const on = milk.getAttribute('aria-pressed') !== 'true';
+      milk.setAttribute('aria-pressed', on);
+      put(milk, on ? 'Take the milk out' : 'Add milk');
+      if (on) mine.set({ milk: 0, art: Math.floor(mine.shot.seed[0] * 3) });
+      glide('milk', on ? 1 : 0, on ? 2200 : 300, (k) => k);
+    });
+    $('#t-new').addEventListener('click', () => {
+      const seed = Array.from({ length: 4 }, () => Math.random());
+      mine.set({ seed, art: Math.floor(seed[0] * 3), time: -22 });
+      if (motion) { mine.set({ bloom: 0 }); glide('bloom', 1, 1800, (k) => k); glide('time', 0, 1800, (k) => k); if (mine.shot.milk) { mine.set({ milk: 0 }); setTimeout(() => glide('milk', 1, 2200, (k) => k), 1900); } }
+      else mine.set({ bloom: 1, time: 0 });
+    });
+    place();
+  }
+
   /* ---------------- Driver ---------------- */
   const scenes = [
     { el: pull, fn: pullScene, p: -1 },
@@ -277,38 +191,24 @@
     return span > 0 ? clamp(-r.top / span) : 1;
   };
 
-  let cupVisible = true, last = 0, ticking = false;
-  function frame(now) {
+  function frame() {
     ticking = false;
-    for (const s of scenes) {
+    if (motion) for (const s of scenes) {
       const r = s.el.getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50) continue;
       const p = progress(s.el);
       if (p !== s.p) { s.p = p; s.fn(p); }
     }
-    if (cupVisible) drawCup(now);
-    last = now;
+    cups.forEach((c) => c.paint());
   }
-  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
 
-  sizeCanvas();
   addEventListener('resize', () => {
-    sizeCanvas();
-    if (motion) { scenes.forEach((s) => (s.p = -1)); request(); } else drawCup(0);
+    scenes.forEach((s) => (s.p = -1));
+    cups.forEach((c) => (c.dirty = true));
+    request();
   });
 
-  if (motion) {
-    // the crema keeps turning while the cup is on screen
-    new IntersectionObserver((es) => { cupVisible = es[0].isIntersecting; }).observe(canvas);
-    const loop = (now) => { if (cupVisible) request(); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-    addEventListener('scroll', request, { passive: true });
-    request();
-  } else {
-    // finished states, drawn once
-    setShot(1);
-    marker.style.setProperty('--m', '22%');
-    fold.classList.add('dropped');
-    drawCup(0);
-  }
+  if (motion) addEventListener('scroll', request, { passive: true });
+  else fold.classList.add('dropped');       // every scene stands in its finished state
+  request();
 })();

@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Crema — Dial in every shot</title>
-<meta name="description" content="Crema is an espresso journal that tells you what to try next. A dial-in coach, a starting recipe for every new bag, foldable iPhone layouts, Apple Watch, widgets and Siri. Private, free, no account.">
-<meta property="og:title" content="Crema — Dial in every shot">
-<meta property="og:description" content="The espresso journal that tells you what to try next. iPhone, foldable iPhone, iPad, Apple Watch and Mac.">
-<meta property="og:image" content="https://agoober.github.io/crema/assets/app_icon.png">
+<title>Crema — Every shot leaves a picture</title>
+<meta name="description" content="Crema is an espresso journal. Every shot leaves a picture drawn from your own log, and a coach that gives you one clear change for the next one. iPhone, iPad, Apple Watch, widgets and Siri. Private, free, no account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crema — Every shot leaves a picture">
+<meta property="og:description" content="An espresso journal that shows you every shot and tells you what to try next. Free, private, no account.">
+<meta property="og:image" content="https://agoober.github.io/crema/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A shelf of espresso cups seen from above, each with a different crema, beside the words: Every shot leaves a picture.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://agoober.github.io/crema/">
 <meta name="theme-color" content="#170F0B">
 <link rel="stylesheet" href="./fonts/fonts.css">
@@ -21,7 +26,7 @@
 </head>
 <body>
 
-<a class="skip" href="#coach">Skip the shot animation</a>
+<a class="skip" href="#cups">Skip the shot animation</a>
 
 <header class="nav">
   <a href="#top" class="brand" aria-label="Crema, back to top">
@@ -29,10 +34,12 @@
     <span>Crema</span>
   </a>
   <nav class="nav-links" aria-label="Sections">
+    <a href="#cups">Cups</a>
     <a href="#coach">Coach</a>
+    <a href="#bags">Bags</a>
     <a href="#fold">Foldable</a>
     <a href="#everywhere">Watch &amp; Siri</a>
-    <a href="#week">Your week</a>
+    <a href="#insights">Insights</a>
   </nav>
   <a class="nav-cta" href="https://apps.apple.com/app/id6768115466" target="_blank" rel="noopener noreferrer">Get Crema</a>
 </header>
@@ -44,8 +51,8 @@
   <div class="stage">
     <div class="pull-text">
       <div class="beat" data-beat="0">
-        <h1>Dial in every shot.</h1>
-        <p class="lede">Crema is an espresso journal that tells you what to try next. Pull a shot, say how it tasted, and get one clear change for the next one.</p>
+        <h1>Every shot leaves a picture.</h1>
+        <p class="lede">Crema is an espresso journal that tells you what to try next. Pull a shot, say how it tasted, and your log becomes a cup you can read at a glance.</p>
         <div class="cta-row">
           <a class="btn-app" href="https://apps.apple.com/app/id6768115466" target="_blank" rel="noopener noreferrer">Get Crema on the App Store</a>
           <p class="cta-note">Free, every feature. No account.</p>
@@ -53,21 +60,52 @@
       </div>
       <div class="beat" data-beat="1">
         <h2>Start the timer and pull.</h2>
-        <p>A big dial with haptic checkpoints, and the shot on your Lock Screen and Dynamic Island. Minimize it to a bar and keep using the app.</p>
+        <p>A cup fills as the clock runs, with a haptic tap at each mark. Stop it in the app, on the Lock Screen or in the Dynamic Island, then weigh the cup and enter the yield.</p>
       </div>
       <div class="beat" data-beat="2">
         <h2>Say how it tasted.</h2>
-        <p>Enter the yield when you stop, then place it between sour and bitter and give it a score. Or leave it unrated, and it stays out of your averages.</p>
+        <p>Drag one finger from sour to bitter and from thin to heavy, then give it a score. The cup takes on the taste. Or skip it, and the shot stays out of your averages.</p>
       </div>
       <div class="beat" data-beat="3">
         <h2>Get one change for the next shot.</h2>
-        <p>The coach weighs how it tasted, how it ran, your basket and your best shot so far, and names the number on your grinder. It runs on your device.</p>
+        <p>The coach weighs how it tasted, how it ran, your basket and your best shot so far, and names the number on your grinder. Agree, and your next pull opens with the change made.</p>
       </div>
     </div>
 
     <div class="pull-visual">
-      <div class="cup-wrap">
-        <canvas id="cup" aria-hidden="true"></canvas>
+      <div class="cup-wrap" aria-hidden="true">
+        <div class="shelf-field">
+          <img src="./assets/cups/s00.webp" alt="" width="340" height="340" decoding="async" style="--x:-1;--y:0">
+          <img src="./assets/cups/s01.webp" alt="" width="340" height="340" decoding="async" style="--x:1;--y:0">
+          <img src="./assets/cups/s02.webp" alt="" width="340" height="340" decoding="async" style="--x:-0.5;--y:1">
+          <img src="./assets/cups/s03.webp" alt="" width="340" height="340" decoding="async" style="--x:0.5;--y:1">
+          <img src="./assets/cups/s04.webp" alt="" width="340" height="340" decoding="async" style="--x:-0.5;--y:-1">
+          <img src="./assets/cups/s05.webp" alt="" width="340" height="340" decoding="async" style="--x:0.5;--y:-1">
+          <img src="./assets/cups/s06.webp" alt="" width="340" height="340" decoding="async" style="--x:2;--y:0">
+          <img src="./assets/cups/s07.webp" alt="" width="340" height="340" decoding="async" style="--x:1.5;--y:1">
+          <img src="./assets/cups/s08.webp" alt="" width="340" height="340" decoding="async" style="--x:1.5;--y:-1">
+          <img src="./assets/cups/s09.webp" alt="" width="340" height="340" decoding="async" style="--x:-1;--y:2">
+          <img src="./assets/cups/s10.webp" alt="" width="340" height="340" decoding="async" style="--x:0;--y:2">
+          <img src="./assets/cups/s11.webp" alt="" width="340" height="340" decoding="async" style="--x:1;--y:2">
+          <img src="./assets/cups/s12.webp" alt="" width="340" height="340" decoding="async" style="--x:0;--y:-2" class="up">
+          <img src="./assets/cups/s13.webp" alt="" width="340" height="340" decoding="async" style="--x:1;--y:-2" class="up">
+          <img src="./assets/cups/s14.webp" alt="" width="340" height="340" decoding="async" style="--x:-1;--y:-2" class="up">
+          <img src="./assets/cups/s15.webp" alt="" width="340" height="340" decoding="async" style="--x:2.5;--y:1">
+          <img src="./assets/cups/s16.webp" alt="" width="340" height="340" decoding="async" style="--x:2.5;--y:-1">
+          <img src="./assets/cups/s17.webp" alt="" width="340" height="340" decoding="async" style="--x:2;--y:2">
+          <img src="./assets/cups/s18.webp" alt="" width="340" height="340" decoding="async" style="--x:2;--y:-2" class="up">
+          <img src="./assets/cups/s19.webp" alt="" width="340" height="340" decoding="async" style="--x:-1.5;--y:1">
+          <img src="./assets/cups/s20.webp" alt="" width="340" height="340" decoding="async" style="--x:-0.5;--y:3">
+          <img src="./assets/cups/s21.webp" alt="" width="340" height="340" decoding="async" style="--x:0.5;--y:3">
+          <img src="./assets/cups/s22.webp" alt="" width="340" height="340" decoding="async" style="--x:1.5;--y:3">
+          <img src="./assets/cups/s23.webp" alt="" width="340" height="340" decoding="async" style="--x:3;--y:0">
+          <img src="./assets/cups/s00.webp" alt="" width="340" height="340" decoding="async" style="--x:0.5;--y:-3" class="up">
+          <img src="./assets/cups/s01.webp" alt="" width="340" height="340" decoding="async" style="--x:1.5;--y:-3" class="up">
+          <img src="./assets/cups/s02.webp" alt="" width="340" height="340" decoding="async" style="--x:-1.5;--y:-1">
+          <img src="./assets/cups/s03.webp" alt="" width="340" height="340" decoding="async" style="--x:2.5;--y:3">
+          <div class="cup-live"><img src="./assets/cups/hero.webp" alt="" width="1000" height="1000"><canvas id="cup"></canvas></div>
+        </div>
+        <svg class="dial-ring" viewBox="0 0 200 200"><circle class="ring-bg" cx="100" cy="100" r="96"/><circle class="ring-fg" cx="100" cy="100" r="96" pathLength="1"/></svg>
       </div>
       <div class="panel-slot">
         <div class="readout" aria-label="A logged shot: 18 grams in, 34 grams out in 22.4 seconds">
@@ -79,13 +117,9 @@
             <div><dt>Flow</dt><dd><span id="r-flow">1.5 g/s</span></dd></div>
           </dl>
         </div>
-        <div class="taste" aria-label="Rated sour, 6 out of 10">
-          <div class="taste-scale">
-            <span>Sour</span>
-            <div class="track"><span class="sweet" aria-hidden="true"></span><i class="marker"></i></div>
-            <span>Bitter</span>
-          </div>
-          <p class="score"><b>6</b>/10 &nbsp; Bright, a little thin</p>
+        <div class="taste" role="img" aria-label="Tasted sour and thin, 6 out of 10">
+          <div class="pad"><span class="pad-t">Heavy</span><span class="pad-l">Sour</span><span class="pad-r">Bitter</span><span class="pad-b">Thin</span><i class="pad-mid"></i><i class="marker"></i></div>
+          <p class="score"><b><span id="r-score">6</span></b>/10</p>
         </div>
         <div class="coach-card">
           <p class="coach-for">Next shot</p>
@@ -98,12 +132,59 @@
   </div>
 </section>
 
+<!-- ============ DRAW ONE ============ -->
+<section class="draw" id="cups" aria-labelledby="draw-h">
+  <div class="wrap draw-grid">
+    <div class="draw-cup"><img src="./assets/cups/hero.webp" alt="" width="1000" height="1000" loading="lazy"><canvas id="draw-cup" role="img" aria-label="The cup drawn from the values you set"></canvas></div>
+    <div class="draw-side">
+      <h2 id="draw-h" class="section-h">What the picture says.</h2>
+      <p class="draw-intro">This is the app's own drawing. <span hidden>Move the dot, change the rating, and see what an entry in the log does to the picture.</span></p>
+      <div class="draw-tools" hidden>
+        <div class="pad pad-big" id="pad">
+          <span class="pad-t">Heavy</span><span class="pad-l">Sour</span><span class="pad-r">Bitter</span><span class="pad-b">Thin</span><i class="pad-mid"></i><i class="marker"></i>
+          <label class="vh">Sour to bitter <input type="range" id="t-balance" min="-2" max="2" step="0.1" value="0"></label>
+          <label class="vh">Thin to heavy <input type="range" id="t-body" min="-2" max="2" step="0.1" value="1"></label>
+        </div>
+        <fieldset class="rating"><legend>Rating <output id="rating-out">9/10</output></legend><div class="bars"><label style="--h:1"><input type="radio" name="rating" value="1"><span class="vh">1 out of 10</span></label><label style="--h:2"><input type="radio" name="rating" value="2"><span class="vh">2 out of 10</span></label><label style="--h:3"><input type="radio" name="rating" value="3"><span class="vh">3 out of 10</span></label><label style="--h:4"><input type="radio" name="rating" value="4"><span class="vh">4 out of 10</span></label><label style="--h:5"><input type="radio" name="rating" value="5"><span class="vh">5 out of 10</span></label><label style="--h:6"><input type="radio" name="rating" value="6"><span class="vh">6 out of 10</span></label><label style="--h:7"><input type="radio" name="rating" value="7"><span class="vh">7 out of 10</span></label><label style="--h:8"><input type="radio" name="rating" value="8"><span class="vh">8 out of 10</span></label><label style="--h:9"><input type="radio" name="rating" value="9" checked><span class="vh">9 out of 10</span></label><label style="--h:10"><input type="radio" name="rating" value="10"><span class="vh">10 out of 10</span></label></div></fieldset>
+        <div class="draw-buttons"><button type="button" id="t-milk" aria-pressed="false">Add milk</button><button type="button" id="t-new">Pull another shot</button></div>
+      </div>
+      <ul class="reads">
+        <li><b>Sour</b> is paler, <b>bitter</b> is darker.</li>
+        <li><b>Thin</b> lets the coffee show through, <b>heavy</b> is thick foam.</li>
+        <li>A <b>low rating</b> is patchy and full of bubbles, a <b>high one</b> is smooth.</li>
+      </ul>
+      <p class="quiet">It shows what you logged, never a measurement, and the numbers are always beside it. Every shot gets its own swirl.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE FILM ============ -->
+<section class="film" id="film" aria-labelledby="film-h">
+  <div class="wrap film-grid">
+    <div class="film-text">
+      <h2 id="film-h" class="section-h">Crema 2.0 in half a minute.</h2>
+      <ul class="news">
+        <li>A picture for every shot, your older ones included</li>
+        <li>One flow, from Start to the next step</li>
+        <li>Latte art on milk drinks, and a crema you can stir with a finger</li>
+        <li>A photo of a new bag fills in its details</li>
+        <li>A story for every finished bag, and one for your year</li>
+        <li>Stop the timer without unlocking your iPhone</li>
+      </ul>
+      <p class="quiet">Crema 2.0 needs iOS 18 or later. Updating keeps your beans, shots and settings as they are.</p>
+    </div>
+    <video class="film-video" controls playsinline preload="none" width="1080" height="1920" poster="./assets/film/poster.jpg" aria-label="Preview of Crema 2.0, with sound. The spoken words are also on screen.">
+      <source src="./assets/film/crema-2.0.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
 <!-- ============ SCENE 2: THE PATH ============ -->
 <section class="scene path" id="coach" data-scene="path" aria-labelledby="path-h">
   <div class="stage">
     <div class="path-text">
       <h2 id="path-h">Three shots to the sweet spot.</h2>
-      <p class="path-intro">Each bag's shots become a path. You can see which change helped, and Crema tells you when you've beaten your best.</p>
+      <p class="path-intro">Each bag's shots become a path of cups. You see which change helped, and Crema tells you when you've beaten your best.</p>
       <ol class="steps">
         <li data-step="1"><b>Grind 18, 21 seconds.</b> Sour. Rated 5.</li>
         <li data-step="2"><b>Grind 16, 26 seconds.</b> Still a little sour. Rated 7.</li>
@@ -112,10 +193,10 @@
       <p class="best" data-step="4"><span class="best-mark" aria-hidden="true"></span>Best shot of this bag, found on shot 3.</p>
     </div>
     <figure class="plot">
-      <svg viewBox="0 0 520 400" role="img" aria-labelledby="plot-t">
+      <svg viewBox="0 -26 520 426" role="img" aria-labelledby="plot-t">
         <title id="plot-t">Three shots plotted from sour to bitter against rating. They move from sour and 5 out of 10 to balanced and 9 out of 10.</title>
-        <rect class="zone" x="214" y="24" width="92" height="320" rx="46"/>
-        <text class="zone-label" x="260" y="16" text-anchor="middle">Balanced</text>
+        <rect class="zone" x="206" y="0" width="112" height="344" rx="56"/>
+        <text class="zone-label" x="262" y="-9" text-anchor="middle">Balanced</text>
         <line class="axis" x1="30" y1="344" x2="490" y2="344"/>
         <text class="axis-label" x="30" y="374">Sour</text>
         <text class="axis-label" x="490" y="374" text-anchor="end">Bitter</text>
@@ -124,9 +205,9 @@
           <line x1="30" y1="56" x2="490" y2="56"/><text x="496" y="60">9</text>
         </g>
         <path class="trail" d="M100 184 C 140 150, 160 130, 180 120 S 240 70, 262 56" pathLength="1"/>
-        <g class="pt" data-step="1"><circle cx="100" cy="184" r="9"/><text x="100" y="214" text-anchor="middle">18</text></g>
-        <g class="pt" data-step="2"><circle cx="180" cy="120" r="11"/><text x="180" y="150" text-anchor="middle">16</text></g>
-        <g class="pt best-pt" data-step="3"><circle class="halo" cx="262" cy="56" r="26"/><circle cx="262" cy="56" r="14"/><text x="262" y="96" text-anchor="middle">15</text></g>
+        <g class="pt" data-step="1"><image href="./assets/cups/path1.webp" x="70" y="154" width="60" height="60"/><text x="100" y="236" text-anchor="middle">18</text></g>
+        <g class="pt" data-step="2"><image href="./assets/cups/path2.webp" x="146" y="86" width="68" height="68"/><text x="180" y="176" text-anchor="middle">16</text></g>
+        <g class="pt best-pt" data-step="3"><image href="./assets/cups/path3.webp" x="216" y="10" width="92" height="92"/><text x="262" y="126" text-anchor="middle">15</text></g>
       </svg>
       <figcaption>Taste from sour to bitter, against your rating. Labels are grind settings.</figcaption>
     </figure>
@@ -136,20 +217,45 @@
 <section class="after-path">
   <div class="wrap two-up">
     <article class="note">
-      <h3>A starting point for every new bag</h3>
-      <p>Open a new bag and Crema suggests the first dose, ratio, time and grind from your best shots on the same coffee, the same roaster, or the same roast.</p>
-      <dl class="recipe">
-        <div><dt>Dose</dt><dd>18.0 g</dd></div>
-        <div><dt>Ratio</dt><dd>1:2.0</dd></div>
-        <div><dt>Time</dt><dd>32 s</dd></div>
-        <div><dt>Grind</dt><dd>16</dd></div>
-      </dl>
-    </article>
-    <article class="note">
       <h3>It learns your grinder</h3>
-      <p>Tell Crema which way finer turns on each grinder, and the coach names the next number based on how that grinder has actually responded. If a change tips a shot from sour to bitter, it takes one small step back. It drops advice that hasn't worked twice.</p>
+      <p>Tell Crema which way finer turns, and the coach works out the next number from how that grinder has actually responded. If a change tips a shot from sour to bitter, it takes one small step back. It drops advice that hasn't worked twice.</p>
       <p class="quiet">Beyond grind, it can suggest ratio, pre-infusion, dose for your basket, puck prep or temperature. Every claim says how many shots it's based on.</p>
     </article>
+    <article class="note">
+      <h3>It checks its own guess</h3>
+      <p>When the coach sizes a grind change, it says how long the next shot should take. Stop the timer, and you see how close it came.</p>
+      <div class="guess" role="img" aria-label="Coach's estimate: 32 seconds. You got 31.4 seconds. Earlier shots from the bag took 24 to 34 seconds.">
+        <span class="g-line"></span><i style="--t:24"></i><i style="--t:27"></i><i style="--t:29"></i><i style="--t:30"></i><i style="--t:34"></i>
+        <span class="g-est" style="--t:32">Coach's estimate 32 s</span><b style="--t:31.4"></b><span class="g-got" style="--t:31.4">You got 31.4 s</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ A BAG ============ -->
+<section class="bags" id="bags" aria-labelledby="bags-h">
+  <div class="wrap">
+    <h2 id="bags-h" class="section-h">From the label to the last cup.</h2>
+    <ol class="bag-steps">
+      <li>
+        <div class="bag-pic label-pic" aria-hidden="true">
+          <div class="label"><small>Hearth &amp; Ember</small><b>Ethiopia Yirgacheffe</b><span>Washed, heirloom</span><span>Medium-light roast</span><span>Roasted Dec 7, 2026</span><i></i></div>
+          <dl class="read"><div><dt>Name</dt><dd>Ethiopia Yirgacheffe</dd></div><div><dt>Roaster</dt><dd>Hearth &amp; Ember</dd></div><div><dt>Process</dt><dd>Washed</dd></div><div><dt>Roasted</dt><dd>Dec 7</dd></div></dl>
+        </div>
+        <h3>Scan it</h3>
+        <p>Take a photo of a new bag, and Crema reads the name, roaster, origin, process, roast level and roast date on your phone. You check each one. The first recipe comes from your best shots on similar coffee.</p>
+      </li>
+      <li>
+        <div class="bag-pic"><img src="./assets/screens/bag.jpg" alt="A bean page with example data: one large cup, its place on a map from sour to bitter, and the bag's other cups in a row below." width="640" height="1391" loading="lazy" style="--top:-41%"></div>
+        <h3>Slide through it</h3>
+        <p>Drag along a bag's shots and one big cup turns from each to the next, with its grind, time and rating beside it. On the Brew tab, the hopper holds one bean for every shot left.</p>
+      </li>
+      <li>
+        <div class="bag-pic"><img src="./assets/screens/story.jpg" alt="The first page of a finished bag's story, with example data: its best cup, 9 shots and an average rating of 7.9." width="640" height="1391" loading="lazy" style="--top:-34%"></div>
+        <h3>Finish it</h3>
+        <p>See the first cup, the one that got it right, and the best. Keep the recipe for next time, or share the bag as a picture or a short video of its cups. In winter, your whole year gets a story too.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -217,20 +323,21 @@
           </div>
           <span class="crown"></span>
         </div>
-        <figcaption><h3>On your wrist</h3><p>Run the timer on Apple Watch with haptics that keep counting while your wrist is down. Set the yield with the Digital Crown, rate the shot, and it lands in your iPhone log.</p></figcaption>
+        <figcaption><h3>On your wrist</h3><p>Run the timer on Apple Watch with haptics that keep counting while your wrist is down. Set the yield with the Digital Crown, say how it tasted, and it lands in your iPhone log.</p></figcaption>
       </figure>
 
       <figure class="ev ev-lock">
         <div class="lock" aria-hidden="true">
-          <div class="island"><span class="isl-dot"></span><span>00:24</span><span class="isl-bar"><i></i></span></div>
+          <div class="live">
+            <img src="./assets/cups/s05.webp" alt="" width="44" height="44" loading="lazy"><div><b>00:24</b><span>Kenya Nyeri AA</span></div><span class="stop"><i></i>Stop</span>
+          </div>
           <div class="widget">
-            <p class="w-label">In the hopper</p>
-            <p class="w-bean">Ethiopia Yirgacheffe</p>
-            <p class="w-meta">21 days off roast, about 14 shots left</p>
-            <p class="w-next">Keep grind 15</p>
+            <p class="w-bean">How did it taste?</p>
+            <p class="w-meta">Kenya Nyeri AA, 31.4 s</p>
+            <p class="answers"><span>Sour</span><span class="on">Balanced</span><span>Bitter</span></p>
           </div>
         </div>
-        <figcaption><h3>Lock Screen, widgets and Control Center</h3><p>A Live Activity follows the shot. Pin any open bean to the Brew widget or let it follow your hopper, and start a shot from Control Center.</p></figcaption>
+        <figcaption><h3>Lock Screen, widgets and Control Center</h3><p>Stop the shot from the Lock Screen without unlocking. Forgot to say how it tasted? The widget asks, and one tap answers. Start the next one from Control Center.</p></figcaption>
       </figure>
 
       <figure class="ev ev-siri">
@@ -245,30 +352,17 @@
   </div>
 </section>
 
-<!-- ============ YOUR WEEK ============ -->
-<section class="week" id="week" aria-labelledby="week-h">
-  <div class="wrap week-grid">
+<!-- ============ INSIGHTS ============ -->
+<section class="insights" id="insights" aria-labelledby="ins-h">
+  <div class="wrap ins-grid">
     <div class="phone">
-      <img src="./assets/screens/insights_store.jpg" alt="Crema's Insights tab with example data: 13 shots in the last 7 days, an 8.2 average rating, 92% keepers, a 9-day streak, and patterns found across 27 shots." width="600" height="1304" loading="lazy">
+      <img src="./assets/screens/insights.jpg" alt="Crema's Insights tab with example data. It opens with: Hearth and Ember, 15 to 21 days off roast, rated 1.2 higher than your other shots, based on 14 shots." width="640" height="1391" loading="lazy">
     </div>
-    <div class="week-text">
-      <h2 id="week-h" class="section-h">A reason to open it every morning.</h2>
-      <p>The Brew tab shows your last seven days and your streak. Insights recaps the week against the one before, and each bean page tells you how the bag went.</p>
-      <div class="days" aria-label="Shots per day this week">
-        <div style="--n:2"><i></i><span>M</span></div>
-        <div style="--n:1"><i></i><span>T</span></div>
-        <div style="--n:3"><i></i><span>W</span></div>
-        <div style="--n:2"><i></i><span>T</span></div>
-        <div style="--n:2"><i></i><span>F</span></div>
-        <div style="--n:4"><i></i><span>S</span></div>
-        <div style="--n:0" class="today"><i></i><span>S</span></div>
-      </div>
-      <dl class="recap">
-        <div><dt>Shots</dt><dd>14 <small>3 more than last week</small></dd></div>
-        <div><dt>Average rating</dt><dd>7.9 <small>up 0.4</small></dd></div>
-        <div><dt>Keepers</dt><dd>64% <small>up 9 points</small></dd></div>
-      </dl>
-      <p class="quiet">Insights also find the rest window when each roaster tastes best, what every shot costs, and where your grind settles when the rating climbs. Compare any two beans side by side.</p>
+    <div class="ins-text">
+      <h2 id="ins-h" class="section-h">What works for you, first.</h2>
+      <p>Insights opens with the one thing that stands out: a rest window for a roaster, a ratio, a roast level. It appears only when your own shots are clear about it, and it says how many they are.</p>
+      <p>Below that, find when each roaster tastes best, what every shot costs, and where your grind settles when the rating climbs. Put any two beans side by side.</p>
+      <p class="quiet">Your last seven days are on the Brew tab.</p>
     </div>
   </div>
 </section>
@@ -281,8 +375,8 @@
       <dl class="details">
         <div><dt>Log again</dt><dd>Repeat a shot's recipe in one tap and change only what was different.</dd></div>
         <div><dt>Your setup</dt><dd>Presets for popular grinders and machines. Pre-infusion, basket, puck prep, water, drink type and grinder zero point.</dd></div>
-        <div><dt>Your bags</dt><dd>Freezer time doesn't count toward rest. A reminder to reorder when a weighed bag is down to its last few shots. Merge a duplicate bean in one step.</dd></div>
-        <div><dt>Your gear</dt><dd>Backflush and descale reminders on the schedule you set, and burr wear worked out from how much coffee went through.</dd></div>
+        <div><dt>Your bags</dt><dd>Freezer time doesn't count toward rest. Pin any open bean to the widget. A reminder to reorder when a weighed bag is down to its last few shots, and one step to merge a duplicate.</dd></div>
+        <div><dt>Your gear</dt><dd>Rings show when to backflush, when to descale and how worn your burrs are. Tap one for the steps, with a stopwatch. Reminders follow the schedule you set.</dd></div>
         <div><dt>Search</dt><dd>Find shots by bean, roaster, flavor or notes, or type a grind range like 14-18.</dd></div>
         <div><dt>Your data</dt><dd>Undo a delete right after it. Crema keeps a copy on your device before an import, an erase or a restore, and can save a full backup, photos included, to a folder you pick every week. Export CSV, or import a backup or a supported export from another app.</dd></div>
       </dl>
@@ -308,15 +402,22 @@
 <!-- ============ ICONS ============ -->
 <section class="icons" aria-labelledby="icons-h">
   <div class="wrap">
-    <h2 id="icons-h" class="section-h">Eight icons. Pick the one that looks like your mornings.</h2>
+    <h2 id="icons-h" class="section-h">Fifteen icons. Pick the one that looks like your mornings.</h2>
     <ul class="icon-row">
+      <li class="main-icon"><img src="./assets/icons/cafe.jpg" alt="" width="400" height="400" loading="lazy"><span>Café, the new one</span></li>
+      <li><img src="./assets/icons/coppercup.jpg" alt="" width="96" height="96" loading="lazy"><span>Copper Cup</span></li>
+      <li><img src="./assets/icons/closeup.jpg" alt="" width="96" height="96" loading="lazy"><span>Close-Up</span></li>
+      <li><img src="./assets/icons/monogram.jpg" alt="" width="96" height="96" loading="lazy"><span>Monogram</span></li>
+      <li><img src="./assets/icons/tealcup.jpg" alt="" width="96" height="96" loading="lazy"><span>Teal Cup</span></li>
+      <li><img src="./assets/icons/beanandcup.jpg" alt="" width="96" height="96" loading="lazy"><span>Bean &amp; Cup</span></li>
+      <li><img src="./assets/icons/beanplate.jpg" alt="" width="96" height="96" loading="lazy"><span>Bean Plate</span></li>
       <li><img src="./assets/icons/espresso.jpg" alt="" width="96" height="96" loading="lazy"><span>Espresso</span></li>
-      <li><img src="./assets/icons/crema.jpg" alt="" width="96" height="96" loading="lazy"><span>Crema</span></li>
       <li><img src="./assets/icons/midnight.jpg" alt="" width="96" height="96" loading="lazy"><span>Midnight</span></li>
       <li><img src="./assets/icons/terracotta.jpg" alt="" width="96" height="96" loading="lazy"><span>Terracotta</span></li>
       <li><img src="./assets/icons/verdant.jpg" alt="" width="96" height="96" loading="lazy"><span>Verdant</span></li>
       <li><img src="./assets/icons/mono.jpg" alt="" width="96" height="96" loading="lazy"><span>Mono</span></li>
       <li><img src="./assets/icons/boldbrew.jpg" alt="" width="96" height="96" loading="lazy"><span>Bold Brew</span></li>
+      <li><img src="./assets/icons/crema.jpg" alt="" width="96" height="96" loading="lazy"><span>Crema</span></li>
       <li><img src="./assets/icons/sunrise.jpg" alt="" width="96" height="96" loading="lazy"><span>Sunrise</span></li>
     </ul>
   </div>
@@ -327,7 +428,7 @@
   <div class="wrap">
     <h2 id="priv-h" class="statement">No account. No tracking. No price.</h2>
     <p>Your log syncs through your own private iCloud, or stays on your device. There are no servers, no analytics and no sign-in. Every feature is free, and an optional tip jar keeps Crema independent.</p>
-    <p class="platforms">iPhone, foldable iPhone, iPad, Apple Watch and Apple silicon Mac. In 11 languages.</p>
+    <p class="platforms">iPhone, foldable iPhone, iPad, Apple Watch and Apple silicon Mac. In 11 languages. Needs iOS 18, iPadOS 18 or watchOS 10, or later.</p>
     <a class="btn-app big" href="https://apps.apple.com/app/id6768115466" target="_blank" rel="noopener noreferrer">Get Crema on the App Store</a>
   </div>
 </section>
@@ -344,6 +445,7 @@
   <p class="foot-legal">Device pictures are illustrations, and the beans, shots and numbers shown are examples. Some features need a recent iPhone, iPad or Apple Watch, or a recent version of its software. Apple, Apple Watch, Dynamic Island, iPad, iPhone, Mac and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store and iCloud are service marks of Apple Inc. Crema is an independent app and isn't affiliated with Apple.</p>
 </footer>
 
+<script src="./cup.js" defer></script>
 <script src="./app.js" defer></script>
 </body>
 </html>
